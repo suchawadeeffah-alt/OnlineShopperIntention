@@ -21,7 +21,3 @@
 - มูลค่าของหน้าเว็บ (PageValues) และอัตราการออกจากเว็บ (ExitRates) มีผลต่อยอดขายอย่างไร?
 
 ## 4. แหล่งที่มาของข้อมูล (Data Source)
-- **Language:** Python 3.x
-- **Data Manipulation:** Pandas
-- **Data Visualization:** Matplotlib, Seaborn
-- **Environment:** Jupyter Notebook / Google Colab
