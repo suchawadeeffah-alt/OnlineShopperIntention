@@ -47,4 +47,23 @@
 • ตรวจสอบการกระจายตัวของตัวแปร (Distribution & Skewness): วิเคราะห์ทั้งค่าเฉลี่ย (Mean) และค่ามัธยฐาน (Median) เนื่องจากข้อมูลระยะเวลาบนหน้าเว็บ (Duration) และค่า PageValues มีการกระจายตัวแบบเบ้ขวา (Right-Skewed)
 • การเปรียบเทียบกลุ่มผู้ซื้อและไม่ซื้อ (Segmented Comparison): จำแนกพฤติกรรมตามสถานะ Revenue (True vs False), ประเภทผู้เข้าชม (VisitorType) และช่วงวันหยุด (Weekend)
 • การสร้างแผนภาพเชิงโต้ตอบ (Visual Analytics): ใช้ Side-by-Side Bar Chart, Grouped Bar Chart, Dual-Axis Combo Chart และ Interactive Dashboard Filter เพื่อค้นหาแนวโน้มตามฤดูกาลและจุดรั่วไหลของทราฟฟิก
-## 7.
+## 7.กระบวนการทำความสะอาดและเตรียมข้อมูล (Data Cleaning & Tableau Setup)
+ชุดข้อมูลผ่านการตรวจสอบคุณภาพและจัดเตรียมโครงสร้างตัวแปรในชีต clean_online_shoppers_intention เพื่อให้พร้อมสำหรับการวิเคราะห์ใน Tableau ดังนี้:
+1. การตรวจสอบความสมบูรณ์ของข้อมูล (Data Integrity Checks)
+• Missing Values (NaN) & Duplicates: ตรวจสอบไม่พบค่าว่าง (Null) ในทั้ง 24 คอลัมน์ และคัดกรองข้อมูลซ้ำซ้อนเรียบร้อยแล้ว คงเหลือจำนวนเซสชันสุทธิ 12,205 รายการ (เป็นกลุ่มซื้อสำเร็จ 1,908 รายการ และไม่ซื้อ 10,297 รายการ)
+• Feature Engineering (การสร้างตัวแปรกำกับ): เพิ่มตัวแปรจัดกลุ่มช่วงเวลา Quarter (Q1–Q4) จากคอลัมน์ Month และจัดรูปแบบตัวแปร Boolean (Weekend, Revenue) ให้พร้อมสำหรับการสร้างตัวกรองและคำนวณสัดส่วน
+2. การสร้างตัวชี้วัดมาตรฐานใน Tableau (Calculated Fields)
+สูตรคำนวณหลักใน Tableau (Tableau Calculated Fields)
+• Total Sessions: COUNT([Revenue]) — นับจำนวนเซสชันการเข้าชมทั้งหมด (ผลลัพธ์รวม = 12,205 เซสชัน)
+• Buyers Count: COUNT(IF [Revenue] = TRUE THEN [Revenue] END) — นับจำนวนผู้ซื้อสำเร็จ (ผลลัพธ์รวม = 1,908 ราย)
+• Conversion Rate (%): AVG(IF [Revenue] = TRUE THEN 1.0 ELSE 0.0 END) * 100 — ร้อยละการซื้อสำเร็จ (ภาพรวม = 15.63%)
+## 8. Key Findings / สรุปผลการวิเคราะห์ข้อมูล
+### 1. ประเภทของผู้เข้าชมกับอัตราการตัดสินใจซื้อ (Visitor Type vs. Conversion)
+
+| VisitorType | จำนวนเซสชัน | สัดส่วนทราฟฟิก | ผู้ซื้อสำเร็จ | Conversion Rate | Avg PageValues | Avg ExitRates |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Returning_Visitor** | 10,431 | 85.46% | 1,470 | 14.09% | 5.06 | 4.47% |
+| **New_Visitor** | 1,693 | 13.87% | 422 | 24.93% | 10.78 | 2.06% |
+| **Other** | 81 | 0.66% | 16 | 19.75% | 19.09 | 5.66% |
+| **รวมทั้งหมด (Total)** | **12,205** | **100.00%** | **1,908** | **15.63%** | **5.95** | **4.15%** |
+   
