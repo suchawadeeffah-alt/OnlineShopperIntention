@@ -24,6 +24,17 @@
 ### สมมติฐานหลัก (Main Hypothesis)
 สามารถอธิบายและทำนายแนวโน้มการตัดสินใจซื้อสินค้าออนไลน์ (Revenue = True) ได้อย่างมีนัยสำคัญจากมิติพฤติกรรมผู้ใช้งาน (ประเภทผู้เข้าชม, วันหยุดสุดสัปดาห์), ปัจจัยช่วงเวลาตามฤดูกาล (ไตรมาสและเดือน) และตัวชี้วัดปฏิสัมพันธ์บนหน้าเว็บ (จำนวนหน้าสินค้าที่เข้าชม, ระยะเวลาดูสินค้า, ค่า PageValues และอัตรา ExitRates)
 
+### ตัวชี้วัดผลการดำเนินงาน (Metrics & KPIs)
+
+* **KPIs (ตัวชี้วัดหลักที่ผูกกับเป้าหมาย SMART Objective):**
+  * **Overall Conversion Rate:** เป้าหมายเพิ่มจาก `15.63%` เป็น `19.00%` ภายใน 6 เดือน
+  * **Returning Visitor Conversion Rate:** เป้าหมายเพิ่มจาก `14.09%` เป็น `18.00%` ภายใน 6 เดือน
+* **Supporting Metrics (ตัวชี้วัดประกอบการวิเคราะห์พฤติกรรม):**
+  * **Total Sessions:** ปริมาณการเข้าชมเว็บไซต์ (`COUNT([Revenue])`)
+  * **ProductRelated & ProductRelated_Duration:** จำนวนหน้าสินค้าที่เข้าชมและระยะเวลาที่ใช้บนหน้าสินค้า
+  * **PageValues:** มูลค่าเฉลี่ยของหน้าที่เข้าชมก่อนเกิดคำสั่งซื้อ
+  * **ExitRates & BounceRates:** อัตราการออกจากเว็บไซต์และอัตราตีกลับเพื่อวัดจุดรั่วไหล (Drop-off)
+
 ## 4. แหล่งที่มาของข้อมูล (Data Source)
 • Dataset: Online Shoppers Purchasing Intention Dataset 
 • Source: UCI Machine Learning Repository / Kaggle E-Commerce Clickstream Benchmark Dataset
